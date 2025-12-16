@@ -12,6 +12,8 @@ function Layout({ children }) {
         return 'Timer'
       case '/progress':
         return 'Progress'
+      case '/stats':
+        return 'Advanced Stats'
       case '/settings':
         return 'Settings'
       default:

@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { Flame, ChevronRight, Info } from 'lucide-react'
 import Calendar from '../components/Progress/Calendar'
 
 function EnhancedProgressPage() {
+  const navigate = useNavigate()
   const [workouts, setWorkouts] = useState([])
   const [loading, setLoading] = useState(true)
   const [currentMonth, setCurrentMonth] = useState(new Date())
@@ -140,7 +142,10 @@ function EnhancedProgressPage() {
 
       {/* Stats Links */}
       <div className="space-y-2">
-        <button className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors">
+        <button
+          onClick={() => navigate('/stats')}
+          className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors"
+        >
           <div className="flex items-center space-x-3">
             <svg
               className="w-6 h-6 text-primary"
