@@ -11,6 +11,13 @@ import {
   ClipboardList,
   Activity,
 } from 'lucide-react'
+import HowToUseApp from '../components/Settings/HowToUseApp'
+import HowToLearnBoxing from '../components/Settings/HowToLearnBoxing'
+import AppPreferences from '../components/Settings/AppPreferences'
+import AudioSettings from '../components/Settings/AudioSettings'
+import NotificationsMotivation from '../components/Settings/NotificationsMotivation'
+import ExerciseBuilder from '../components/Settings/ExerciseBuilder'
+import TrainingBuilder from '../components/Settings/TrainingBuilder'
 
 function SettingsPage() {
   const [profile, setProfile] = useState({
@@ -22,6 +29,13 @@ function SettingsPage() {
   })
 
   const [showEditProfile, setShowEditProfile] = useState(false)
+  const [showHowToUse, setShowHowToUse] = useState(false)
+  const [showHowToLearn, setShowHowToLearn] = useState(false)
+  const [showAppPreferences, setShowAppPreferences] = useState(false)
+  const [showAudioSettings, setShowAudioSettings] = useState(false)
+  const [showNotifications, setShowNotifications] = useState(false)
+  const [showExerciseBuilder, setShowExerciseBuilder] = useState(false)
+  const [showTrainingBuilder, setShowTrainingBuilder] = useState(false)
 
   useEffect(() => {
     fetchProfile()
@@ -97,14 +111,20 @@ function SettingsPage() {
           Help
         </h3>
         <div className="space-y-2">
-          <button className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors">
+          <button
+            onClick={() => setShowHowToUse(true)}
+            className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors"
+          >
             <div className="flex items-center space-x-3">
               <HelpCircle size={20} className="text-gray-400" />
               <span className="text-white font-medium">How to use the app</span>
             </div>
             <ChevronRight size={20} className="text-gray-400" />
           </button>
-          <button className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors">
+          <button
+            onClick={() => setShowHowToLearn(true)}
+            className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors"
+          >
             <div className="flex items-center space-x-3">
               <Dumbbell size={20} className="text-gray-400" />
               <span className="text-white font-medium">How to learn boxing</span>
@@ -120,21 +140,30 @@ function SettingsPage() {
           Personalization
         </h3>
         <div className="space-y-2">
-          <button className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors">
+          <button
+            onClick={() => setShowAppPreferences(true)}
+            className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors"
+          >
             <div className="flex items-center space-x-3">
               <SettingsIcon size={20} className="text-gray-400" />
               <span className="text-white font-medium">App preferences</span>
             </div>
             <ChevronRight size={20} className="text-gray-400" />
           </button>
-          <button className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors">
+          <button
+            onClick={() => setShowAudioSettings(true)}
+            className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors"
+          >
             <div className="flex items-center space-x-3">
               <Volume2 size={20} className="text-gray-400" />
               <span className="text-white font-medium">Audio settings</span>
             </div>
             <ChevronRight size={20} className="text-gray-400" />
           </button>
-          <button className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors">
+          <button
+            onClick={() => setShowNotifications(true)}
+            className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors"
+          >
             <div className="flex items-center space-x-3">
               <Bell size={20} className="text-gray-400" />
               <span className="text-white font-medium">Notifications & motivation</span>
@@ -150,14 +179,20 @@ function SettingsPage() {
           Create Exercises
         </h3>
         <div className="space-y-2">
-          <button className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors">
+          <button
+            onClick={() => setShowExerciseBuilder(true)}
+            className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors"
+          >
             <div className="flex items-center space-x-3">
               <ClipboardList size={20} className="text-gray-400" />
               <span className="text-white font-medium">Exercise builder</span>
             </div>
             <ChevronRight size={20} className="text-gray-400" />
           </button>
-          <button className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors">
+          <button
+            onClick={() => setShowTrainingBuilder(true)}
+            className="w-full bg-secondary rounded-lg p-4 border border-gray-800 flex items-center justify-between hover:bg-gray-800 transition-colors"
+          >
             <div className="flex items-center space-x-3">
               <Activity size={20} className="text-gray-400" />
               <span className="text-white font-medium">Strength & cardio training builder</span>
@@ -261,6 +296,15 @@ function SettingsPage() {
           </div>
         </div>
       )}
+
+      {/* All Modals */}
+      {showHowToUse && <HowToUseApp onClose={() => setShowHowToUse(false)} />}
+      {showHowToLearn && <HowToLearnBoxing onClose={() => setShowHowToLearn(false)} />}
+      {showAppPreferences && <AppPreferences onClose={() => setShowAppPreferences(false)} />}
+      {showAudioSettings && <AudioSettings onClose={() => setShowAudioSettings(false)} />}
+      {showNotifications && <NotificationsMotivation onClose={() => setShowNotifications(false)} />}
+      {showExerciseBuilder && <ExerciseBuilder onClose={() => setShowExerciseBuilder(false)} />}
+      {showTrainingBuilder && <TrainingBuilder onClose={() => setShowTrainingBuilder(false)} />}
     </div>
   )
 }
