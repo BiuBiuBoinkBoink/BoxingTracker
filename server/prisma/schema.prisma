@@ -1,0 +1,75 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model UserProfile {
+  id            String   @id @default(uuid())
+  boxingLevel   String   @default("Beginner") // Beginner, Intermediate, Advanced, Pro
+  fitnessLevel  String   @default("Beginner")
+  stance        String   @default("Orthodox") // Orthodox, Southpaw, Switch
+  weight        Float?   // in kg
+  gender        String   @default("Other") // Male, Female, Other
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  workouts      Workout[]
+  personalBests PersonalBest[]
+}
+
+model Workout {
+  id            String       @id @default(uuid())
+  userId        String       @default("default-user")
+  date          DateTime     @default(now())
+  duration      Int          // in seconds
+  rounds        Int
+  roundTime     Int          // in seconds
+  restTime      Int          // in seconds
+  warmupTime    Int          @default(0) // in seconds
+  notes         String?
+  presetName    String?      // e.g., "Pro boxing", "Amateur", "Training"
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  user          UserProfile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TimerPreset {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  rounds      Int
+  roundTime   Int      // in seconds
+  restTime    Int      // in seconds
+  warmupTime  Int      @default(0)
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PersonalBest {
+  id              String       @id @default(uuid())
+  userId          String       @default("default-user")
+  type            String       // e.g., "longest_workout", "most_rounds", "longest_streak"
+  value           Int
+  achievedAt      DateTime     @default(now())
+  workoutId       String?
+  user            UserProfile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, type])
+}
+
+model AppSettings {
+  id                    String   @id @default(uuid())
+  userId                String   @unique @default("default-user")
+  noVocalCues           Boolean  @default(false)
+  louderRoundChange     Boolean  @default(false)
+  endOfRoundWarning     Int      @default(30) // seconds before end
+  notificationsEnabled  Boolean  @default(true)
+  soundEnabled          Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
